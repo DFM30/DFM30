@@ -1,16 +1,30 @@
-## Hi there 👋
+# Olá, sou Davi Freire Machado
 
-<!--
-**DFM30/DFM30** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Estudante de Licenciatura em Computação na Universidade Federal Rural da Amazônia (UFRA), com experiência em suporte de TI e interesse em análise de sistemas, desenvolvimento de software, bancos de dados e infraestrutura.
 
-Here are some ideas to get you started:
+Busco oportunidades de início de carreira em tecnologia, especialmente análise de sistemas e programação.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Conhecimentos e experiências
+
+- **Programação:** C, C++, Java, Python e programação orientada a objetos.
+- **Desenvolvimento:** estudos e projetos com JavaScript, TypeScript, React, aplicações web, PWA e Android.
+- **Dados:** PostgreSQL, PostGIS e QGIS.
+- **Infraestrutura:** Windows, Linux, redes, Docker e WSL.
+- **Suporte de TI:** GLPI, diagnóstico e manutenção de computadores; experiência de estágio no CENSIPAM.
+
+## Projetos selecionados
+
+| Projeto | Área | Estágio |
+|---|---|---|
+| [PEC Eleitoral](https://github.com/DFM30/pec-eleitoral) | Simulação eleitoral, web e Android | Pré-alpha |
+| [Rei da Quadra](https://github.com/DFM30/rei-da-quadra) | React, TypeScript e PWA | Desenvolvimento |
+| [NetCheck](https://github.com/DFM30/netcheck) | C++ e redes | Protótipo |
+| [Urna Eletrônica](https://github.com/DFM30/urna-eletronica-cpp) | C++17 e POO | Protótipo educacional |
+| [Outside The Game](https://github.com/DFM30/outside-the-game) | Godot e jogos | Beta |
+| [SHEEPs Awards](https://github.com/DFM30/sheeps-awards) | Aplicação interativa | Protótipo |
+| [SICAT](https://github.com/DFM30/sicat) | Pesquisa acadêmica e simulação | Planejamento |
+| [Sistemas Integrados](https://github.com/DFM30/cities-integrated-transit) | Modelagem de transporte | Concepção |
+
+Os repositórios estão sendo organizados para reunir documentação, fontes e instruções de execução. Cada projeto informa seu estágio e as limitações conhecidas; nem todos os códigos originais já estão disponíveis neste portfólio.
+
+**Belém, Pará — Brasil**
