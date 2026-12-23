@@ -12,6 +12,26 @@ Busco oportunidades de início de carreira em tecnologia, especialmente análise
 - **Infraestrutura:** Windows, Linux, redes, Docker e WSL.
 - **Suporte de TI:** GLPI, diagnóstico e manutenção de computadores; experiência de estágio no CENSIPAM.
 
+<!-- LANGUAGE-STATS:START -->
+## Programming Language Distribution
+
+![Programming language distribution](./assets/language-distribution.svg)
+
+| Language | Share |
+| :--- | ---: |
+| C++ | 48.34% |
+| JavaScript | 24.12% |
+| HTML | 19.35% |
+| CSS | 4.98% |
+| Shell | 0.88% |
+| Rust | 0.87% |
+| PowerShell | 0.58% |
+| CMake | 0.46% |
+| Batchfile | 0.42% |
+
+*Based on GitHub Linguist's detected bytes across 8 owned public repositories (default branches; excludes forks and this profile repository). Updated: 2026-12-23 UTC.*
+<!-- LANGUAGE-STATS:END -->
+
 ## Projetos selecionados
 
 | Projeto | Área | Estágio |

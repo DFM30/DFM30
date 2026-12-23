@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="20" viewBox="0 0 720 20" role="img" aria-labelledby="title">
+<title id="title">Programming language distribution</title>
+<defs><clipPath id="bar"><rect width="720" height="20" rx="8"/></clipPath></defs>
+<g clip-path="url(#bar)">
+<rect width="720" height="20" fill="#8b949e"/>
+<rect x="0.000000" width="348.079907" height="20" fill="#f34b7d"><title>C++: 48.34%</title></rect>
+<rect x="348.079907" width="173.637042" height="20" fill="#f1e05a"><title>JavaScript: 24.12%</title></rect>
+<rect x="521.716948" width="139.316093" height="20" fill="#e34c26"><title>HTML: 19.35%</title></rect>
+<rect x="661.033041" width="35.836301" height="20" fill="#563d7c"><title>CSS: 4.98%</title></rect>
+<rect x="696.869342" width="6.309743" height="20" fill="#89e051"><title>Shell: 0.88%</title></rect>
+<rect x="703.179086" width="6.294539" height="20" fill="#dea584"><title>Rust: 0.87%</title></rect>
+<rect x="709.473625" width="4.155815" height="20" fill="#012456"><title>PowerShell: 0.58%</title></rect>
+<rect x="713.629440" width="3.304380" height="20" fill="#da3434"><title>CMake: 0.46%</title></rect>
+<rect x="716.933819" width="3.066181" height="20" fill="#50a88d"><title>Batchfile: 0.42%</title></rect>
+</g>
+</svg>
