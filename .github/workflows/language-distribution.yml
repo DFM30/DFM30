@@ -1,0 +1,149 @@
+name: Update language distribution
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/language-distribution.yml'
+      - 'README.md'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-language-distribution
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout profile
+        uses: actions/checkout@v4
+      - name: Calculate language distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          PROFILE_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import collections
+          import datetime
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+          from xml.sax.saxutils import escape
+          
+          owner = os.environ["PROFILE_OWNER"]
+          profile = os.environ["PROFILE_REPOSITORY"].lower()
+          api = "https://api.github.com"
+          token = os.environ["GH_TOKEN"]
+          
+          def request(path):
+              headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-language-stats", "X-GitHub-Api-Version": "2022-11-28"}
+              try:
+                  with urlopen(Request(api + path, headers={**headers, "Authorization": "Bearer " + token}), timeout=45) as response:
+                      return json.load(response)
+              except HTTPError as exc:
+                  if exc.code not in (403, 404):
+                      raise
+                  # Installation tokens can have restricted access to other public repositories.
+                  with urlopen(Request(api + path, headers=headers), timeout=45) as response:
+                      return json.load(response)
+          
+          totals = collections.Counter()
+          count = 0
+          page = 1
+          while True:
+              repos = request(f"/users/{quote(owner)}/repos?type=owner&per_page=100&page={page}")
+              if not isinstance(repos, list):
+                  raise ValueError("Unexpected repository response")
+              for repo in repos:
+                  if repo.get("private") or repo.get("fork") or repo["full_name"].lower() == profile or repo["owner"]["login"].lower() != owner.lower():
+                      continue
+                  languages = request(f"/repos/{quote(repo['owner']['login'])}/{quote(repo['name'])}/languages")
+                  if not isinstance(languages, dict) or any(not isinstance(n, int) or n < 0 for n in languages.values()):
+                      raise ValueError("Unexpected language data")
+                  totals.update({lang: n for lang, n in languages.items() if n > 0})
+                  count += 1
+              if len(repos) < 100:
+                  break
+              page += 1
+          
+          colors = {
+              "C": "#555555", "C++": "#f34b7d", "C#": "#178600", "Java": "#b07219",
+              "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Python": "#3572a5",
+              "HTML": "#e34c26", "CSS": "#563d7c", "GDScript": "#355570", "Shell": "#89e051",
+              "PowerShell": "#012456", "Kotlin": "#a97bff", "Go": "#00add8", "Rust": "#dea584",
+              "Dart": "#00b4ab", "Lua": "#000080", "SQL": "#e38c00", "Ruby": "#701516",
+              "SCSS": "#c6538c", "PHP": "#4f5d95", "Makefile": "#427819", "CMake": "#da3434"
+          }
+          palette = ["#438bf0", "#dc7c52", "#50a88d", "#a676dc", "#cbad32", "#da719f"]
+          def color(lang):
+              return colors.get(lang, palette[int(hashlib.sha256(lang.encode()).hexdigest(), 16) % len(palette)])
+          
+          entries = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+          total = sum(totals.values())
+          # Largest remainder rounding gives exactly 100.00% when data exists.
+          basis = {lang: (n * 10000) // total for lang, n in entries}
+          remainders = sorted(entries, key=lambda item: (-(item[1] * 10000 % total), item[0])) if total else []
+          for lang, _ in remainders[:10000 - sum(basis.values())]:
+              basis[lang] += 1
+          
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="720" height="20" viewBox="0 0 720 20" role="img" aria-labelledby="title">', '<title id="title">Programming language distribution</title>', '<defs><clipPath id="bar"><rect width="720" height="20" rx="8"/></clipPath></defs>', '<g clip-path="url(#bar)">', '<rect width="720" height="20" fill="#8b949e"/>']
+          x = 0.0
+          for i, (lang, n) in enumerate(entries):
+              end = 720.0 if i == len(entries) - 1 else x + 720 * n / total
+              svg.append(f'<rect x="{x:.6f}" width="{end - x:.6f}" height="20" fill="{color(lang)}"><title>{escape(lang)}: {basis[lang]/100:.2f}%</title></rect>')
+              x = end
+          svg.extend(['</g>', '</svg>'])
+          
+          start = "<!-- LANGUAGE-STATS:START -->"
+          end = "<!-- LANGUAGE-STATS:END -->"
+          today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+          body = [start, "## Programming Language Distribution", "", "![Programming language distribution](./assets/language-distribution.svg)", ""]
+          if total:
+              body += ["| Language | Share |", "| :--- | ---: |"]
+              for lang, _ in entries:
+                  label = lang.replace("|", "&#124;")
+                  percentage = "<0.01%" if basis[lang] == 0 else f"{basis[lang]/100:.2f}%"
+                  body.append(f"| {label} | {percentage.replace('<', '&lt;')} |")
+          else:
+              body += ["No classified source code found yet."]
+          body += ["", f"*Based on GitHub Linguist's detected bytes across {count} owned public repositories (default branches; excludes forks and this profile repository). Updated: {today} UTC.*", end]
+          section = "\n".join(body)
+          readme = Path("README.md")
+          original = readme.read_text(encoding="utf-8")
+          if start in original and end in original:
+              if original.count(start) != 1 or original.count(end) != 1 or original.index(start) > original.index(end):
+                  raise ValueError("Invalid stats section markers")
+              modified = original[:original.index(start)] + section + original[original.index(end) + len(end):]
+          elif start in original or end in original:
+              raise ValueError("Incomplete stats section")
+          else:
+              anchor = "## Projetos selecionados"
+              modified = original.replace(anchor, section + "\n\n" + anchor, 1) if anchor in original else original.rstrip() + "\n\n" + section + "\n"
+          Path("assets").mkdir(exist_ok=True)
+          Path("assets/language-distribution.svg").write_text("\n".join(svg) + "\n", encoding="utf-8")
+          readme.write_text(modified, encoding="utf-8")
+          print(f"Updated language statistics from {count} public repositories.")
+          
+          PY
+      - name: Publish updated graph
+        run: |
+          git add README.md assets/language-distribution.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh programming language distribution"
+          git push
