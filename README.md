@@ -19,17 +19,20 @@ Busco oportunidades de início de carreira em tecnologia, especialmente análise
 
 | Language | Share |
 | :--- | ---: |
-| C++ | 48.34% |
-| JavaScript | 24.12% |
-| HTML | 19.35% |
-| CSS | 4.98% |
-| Shell | 0.88% |
-| Rust | 0.87% |
-| PowerShell | 0.58% |
-| CMake | 0.46% |
-| Batchfile | 0.42% |
+| GDScript | 58.53% |
+| C++ | 15.21% |
+| Python | 8.50% |
+| JavaScript | 8.47% |
+| HTML | 6.09% |
+| CSS | 1.57% |
+| GDShader | 0.46% |
+| Shell | 0.44% |
+| Rust | 0.28% |
+| PowerShell | 0.18% |
+| CMake | 0.14% |
+| Batchfile | 0.13% |
 
-*Based on GitHub Linguist's detected bytes across 8 owned public repositories (default branches; excludes forks and this profile repository). Updated: 2026-12-28 UTC.*
+*Based on GitHub Linguist's detected bytes across 8 owned public repositories (default branches; excludes forks and this profile repository). Updated: 2026-12-29 UTC.*
 <!-- LANGUAGE-STATS:END -->
 
 ## Projetos selecionados
