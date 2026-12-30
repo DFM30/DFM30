@@ -3,17 +3,17 @@
 <defs><clipPath id="bar"><rect width="720" height="20" rx="8"/></clipPath></defs>
 <g clip-path="url(#bar)">
 <rect width="720" height="20" fill="#8b949e"/>
-<rect x="0.000000" width="421.449375" height="20" fill="#355570"><title>GDScript: 58.53%</title></rect>
-<rect x="421.449375" width="109.509965" height="20" fill="#f34b7d"><title>C++: 15.21%</title></rect>
-<rect x="530.959341" width="61.205421" height="20" fill="#3572a5"><title>Python: 8.50%</title></rect>
-<rect x="592.164762" width="60.996545" height="20" fill="#f1e05a"><title>JavaScript: 8.47%</title></rect>
-<rect x="653.161307" width="43.830454" height="20" fill="#e34c26"><title>HTML: 6.09%</title></rect>
-<rect x="696.991762" width="11.274515" height="20" fill="#563d7c"><title>CSS: 1.57%</title></rect>
-<rect x="708.266277" width="3.283019" height="20" fill="#50a88d"><title>GDShader: 0.46%</title></rect>
-<rect x="711.549296" width="3.158650" height="20" fill="#89e051"><title>Shell: 0.44%</title></rect>
-<rect x="714.707946" width="1.980335" height="20" fill="#dea584"><title>Rust: 0.28%</title></rect>
-<rect x="716.688281" width="1.307467" height="20" fill="#012456"><title>PowerShell: 0.18%</title></rect>
-<rect x="717.995748" width="1.039596" height="20" fill="#da3434"><title>CMake: 0.14%</title></rect>
-<rect x="719.035344" width="0.964656" height="20" fill="#50a88d"><title>Batchfile: 0.13%</title></rect>
+<rect x="0.000000" width="467.697730" height="20" fill="#355570"><title>GDScript: 64.96%</title></rect>
+<rect x="467.697730" width="85.945701" height="20" fill="#f34b7d"><title>C++: 11.94%</title></rect>
+<rect x="553.643431" width="61.923051" height="20" fill="#3572a5"><title>Python: 8.60%</title></rect>
+<rect x="615.566482" width="51.795671" height="20" fill="#f1e05a"><title>JavaScript: 7.19%</title></rect>
+<rect x="667.362153" width="34.399053" height="20" fill="#e34c26"><title>HTML: 4.78%</title></rect>
+<rect x="701.761206" width="8.848474" height="20" fill="#563d7c"><title>CSS: 1.23%</title></rect>
+<rect x="710.609680" width="2.660424" height="20" fill="#89e051"><title>Shell: 0.37%</title></rect>
+<rect x="713.270104" width="2.576582" height="20" fill="#50a88d"><title>GDShader: 0.36%</title></rect>
+<rect x="715.846686" width="1.554208" height="20" fill="#dea584"><title>Rust: 0.22%</title></rect>
+<rect x="717.400894" width="1.026128" height="20" fill="#012456"><title>PowerShell: 0.14%</title></rect>
+<rect x="718.427021" width="0.815897" height="20" fill="#da3434"><title>CMake: 0.11%</title></rect>
+<rect x="719.242918" width="0.757082" height="20" fill="#50a88d"><title>Batchfile: 0.10%</title></rect>
 </g>
 </svg>
