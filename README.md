@@ -32,7 +32,7 @@ Busco oportunidades de início de carreira em tecnologia, especialmente análise
 | CMake | 0.11% |
 | Batchfile | 0.10% |
 
-*Based on GitHub Linguist's detected bytes across 8 owned public repositories (default branches; excludes forks and this profile repository). Updated: 2026-12-31 UTC.*
+*Based on GitHub Linguist's detected bytes across 8 owned public repositories (default branches; excludes forks and this profile repository). Updated: 2027-01-01 UTC.*
 <!-- LANGUAGE-STATS:END -->
 
 ## Projetos selecionados
